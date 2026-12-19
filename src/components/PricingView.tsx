@@ -12,6 +12,49 @@ export const PricingView: React.FC<PricingViewProps> = ({ onOpenWorkbench }) => 
   const [engineerRate, setEngineerRate] = useState(165);
   const [hoursSavedPerRepo, setHoursSavedPerRepo] = useState(14);
   const [selectedTierModal, setSelectedTierModal] = useState<string | null>(null);
+  const [checkoutBusy, setCheckoutBusy] = useState<string | null>(null);
+  const [checkoutEmail, setCheckoutEmail] = useState('');
+  const [checkoutOrg, setCheckoutOrg] = useState('');
+  const [checkoutStatusMsg, setCheckoutStatusMsg] = useState<string | null>(null);
+
+  const planIdMap: Record<string, string> = {
+    team: 'team_annual',
+    airgap: 'airgap_annual',
+    enterprise: 'enterprise_annual',
+  };
+
+  const handleTierAction = async (tierId: string) => {
+    if (tierId === 'oss') {
+      onOpenWorkbench();
+      return;
+    }
+    setCheckoutStatusMsg(null);
+    setSelectedTierModal(tierId);
+  };
+
+  const startLiveCheckout = async (tierId: string) => {
+    const plan = planIdMap[tierId];
+    if (!plan) return;
+    setCheckoutBusy(tierId);
+    setCheckoutStatusMsg(null);
+    try {
+      const resp = await fetch('/api/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ plan, email: checkoutEmail.trim() || undefined, organization: checkoutOrg.trim() || undefined }),
+      });
+      const data = (await resp.json().catch(() => ({}))) as { url?: string; error?: string; mode?: string };
+      if (resp.ok && data.url) {
+        window.location.href = data.url;
+        return;
+      }
+      setCheckoutStatusMsg(data.error ?? 'Stripe credentials are not yet configured on this deployment.');
+    } catch {
+      setCheckoutStatusMsg('Offline / static-only host detected — deploy on Cloudflare Workers with Stripe secrets to accept live payments.');
+    } finally {
+      setCheckoutBusy(null);
+    }
+  };
 
   const recommendedAnnual = repos <= 15 ? 4990 : repos <= 120 ? 14500 : 48000;
   const recommendedName =
@@ -75,7 +118,7 @@ export const PricingView: React.FC<PricingViewProps> = ({ onOpenWorkbench }) => 
             <div className="mt-6">
               <button
                 type="button"
-                onClick={() => (tier.id === 'oss' ? onOpenWorkbench() : setSelectedTierModal(tier.id))}
+                onClick={() => handleTierAction(tier.id)}
                 className={`w-full rounded-lg px-4 py-2.5 text-xs font-semibold transition cursor-pointer ${
                   tier.highlighted
                     ? 'bg-[#0B4F9E] text-white hover:bg-[#093E7D]'
@@ -289,25 +332,54 @@ export const PricingView: React.FC<PricingViewProps> = ({ onOpenWorkbench }) => 
             <div className="mt-4 flex items-start gap-2.5 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <div>
-                <strong>Stripe credentials are not connected in this local build.</strong> No payment will be charged and
-                no order has been placed. To accept live revenue, deploy <code>stripe-backend/server.mjs</code> with{' '}
-                <code>STRIPE_SECRET_KEY</code>, <code>STRIPE_WEBHOOK_SECRET</code>, and an Ed25519 signing keypair.
+                <strong>Stripe secrets are not connected yet.</strong> No payment will be charged until you set{' '}
+                <code>STRIPE_LINK_*</code> (zero-backend Payment Link) or <code>STRIPE_SECRET_KEY</code> +{' '}
+                <code>STRIPE_WEBHOOK_SECRET</code> + <code>STRIPE_PRICE_*</code> on the Cloudflare Worker.
               </div>
+            </div>
+
+            <div className="mt-4 space-y-2.5">
+              <input
+                value={checkoutOrg}
+                onChange={(e) => setCheckoutOrg(e.target.value)}
+                placeholder="Organization name (optional)"
+                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs focus:border-[#0B4F9E] focus:outline-none"
+              />
+              <input
+                type="email"
+                value={checkoutEmail}
+                onChange={(e) => setCheckoutEmail(e.target.value)}
+                placeholder="Billing email (optional)"
+                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs focus:border-[#0B4F9E] focus:outline-none"
+              />
+              {checkoutStatusMsg && (
+                <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[11.5px] text-slate-700">
+                  {checkoutStatusMsg}
+                </div>
+              )}
             </div>
 
             <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700 space-y-1.5">
               <div className="flex items-center gap-1.5 font-semibold text-slate-900">
                 <Lock className="h-3.5 w-3.5 text-emerald-700" />
-                Included with live checkout wiring:
+                Zero-cost Cloudflare Workers serverless billing:
               </div>
               <ul className="list-disc pl-5 space-y-1 text-[11.5px]">
-                <li>Stripe Checkout Session endpoint (<code>POST /api/checkout</code>)</li>
-                <li>HMAC-SHA256 webhook verification (<code>POST /api/webhook/stripe</code>)</li>
-                <li>Offline Ed25519 license signing for air-gapped networks (<code>license.mjs</code>)</li>
+                <li>Payment Link or Stripe Checkout Session (<code>POST /api/checkout</code>)</li>
+                <li>Web Crypto HMAC-SHA256 webhook verification (<code>POST /api/webhook/stripe</code>)</li>
+                <li>Web Crypto Ed25519 offline license signing (zero extra server!)</li>
               </ul>
             </div>
 
             <div className="mt-5 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => startLiveCheckout(activeTier.id)}
+                disabled={checkoutBusy === activeTier.id}
+                className="rounded-lg bg-[#0B4F9E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#093E7D] disabled:opacity-60 cursor-pointer"
+              >
+                {checkoutBusy === activeTier.id ? 'Checking /api/checkout…' : 'Check Live Checkout'}
+              </button>
               <button
                 type="button"
                 onClick={() => setSelectedTierModal(null)}

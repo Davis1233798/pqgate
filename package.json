@@ -36,8 +36,9 @@
   },
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 4179",
-    "build": "tsc --noEmit && vite build && npm run build:cli",
+    "build": "tsc --noEmit && vite build && npm run build:cli && npm run build:worker",
     "build:cli": "vite build --config vite.cli.config.ts",
+    "build:worker": "vite build --config vite.worker.config.ts",
     "preview": "vite preview --host 127.0.0.1 --port 4179 --strictPort",
     "test": "vitest run",
     "test:watch": "vitest",

@@ -1,0 +1,47 @@
+{
+  "manifestVersion": "pqgate.evidence/v1",
+  "generatedAt": "2026-12-19T09:17:38.965Z",
+  "projectName": "defense-gateway",
+  "executionMode": "local-first-zero-telemetry",
+  "inputDigestSha256": "3a984a7d44bb584db574f8f8728a82d920923aeb9793e487d554a8eddf45fb25",
+  "filesScanned": 6,
+  "totalBytes": 2770,
+  "cbomSerial16": "urn:uuid:176ddb64-93d5-4a75-a397-5baec8dfe3c2",
+  "cbomSerial17": "urn:uuid:cbb3df97-3a2b-483e-abb9-a9413a9dcd09",
+  "scores": {
+    "cnsa2": 0,
+    "nist8547": 31,
+    "cra": 51,
+    "bsi": 45
+  },
+  "verdicts": {
+    "cnsa2": "critical",
+    "nist8547": "critical",
+    "cra": "critical",
+    "bsi": "critical"
+  },
+  "stats": {
+    "totalFindings": 30,
+    "uniqueAlgorithms": 19,
+    "criticalCount": 5,
+    "highCount": 13,
+    "mediumCount": 5,
+    "lowCount": 4,
+    "pqcCount": 3,
+    "hybridCount": 0,
+    "vulnerableCount": 16,
+    "brokenClassicalCount": 4,
+    "cnsaGapCount": 7,
+    "evidenceCompletenessPct": 89,
+    "hndlExposedNowCount": 16
+  },
+  "references": [
+    "NSA Advisory PP-26-4956 (2026-12-02) — Immediate Actions to Push Toward Post-Quantum",
+    "CNSSP 15 / CNSA 2.0 Procurement Gate (2027-01-01)",
+    "NIST FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA), SP 800-208 (LMS/XMSS)",
+    "NIST IR 8547 — Transition to Post-Quantum Cryptography Standards (2030/2035)",
+    "OWASP CycloneDX v1.6 / v1.7 CBOM Specification",
+    "EU Cyber Resilience Act (Art. 14 active 2026-09-11; full 2027-12-11)",
+    "BSI TR-02102-1 Technical Guideline"
+  ]
+}

@@ -1,0 +1,39 @@
+name: 'PQGate Post-Quantum & CNSA 2.0 Gate'
+description: 'Local-first Post-Quantum Cryptography scanner, CycloneDX 1.6/1.7 CBOM generator, and CNSA 2.0 / NIST IR 8547 / EU CRA / BSI policy gate.'
+branding:
+  icon: 'shield'
+  color: 'blue'
+inputs:
+  path:
+    description: 'Directory or file to scan'
+    required: false
+    default: '.'
+  policy:
+    description: 'Policy framework (cnsa2 | nist8547 | cra | bsi)'
+    required: false
+    default: 'cnsa2'
+  fail-on:
+    description: 'Fail threshold (none | critical | high | any)'
+    required: false
+    default: 'critical'
+  horizon:
+    description: 'Mosca theorem CRQC threat horizon Z (years)'
+    required: false
+    default: '8'
+  sarif-output:
+    description: 'Output path for SARIF v2.1.0 report'
+    required: false
+    default: 'pqgate.sarif'
+  cbom-output:
+    description: 'Output path for CycloneDX 1.7 CBOM JSON'
+    required: false
+    default: 'pqgate-cbom-1.7.json'
+runs:
+  using: 'composite'
+  steps:
+    - name: Run PQGate CBOM Generation
+      shell: bash
+      run: node "${{ github.action_path }}/../cli/pqgate.mjs" scan "${{ inputs.path }}" --policy "${{ inputs.policy }}" --horizon "${{ inputs.horizon }}" --format cyclonedx-1.7 --output "${{ inputs.cbom-output }}"
+    - name: Run PQGate SARIF Policy Gate
+      shell: bash
+      run: node "${{ github.action_path }}/../cli/pqgate.mjs" scan "${{ inputs.path }}" --policy "${{ inputs.policy }}" --horizon "${{ inputs.horizon }}" --format sarif --output "${{ inputs.sarif-output }}" --fail-on "${{ inputs.fail-on }}"

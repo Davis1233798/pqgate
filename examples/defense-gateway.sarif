@@ -1,0 +1,1207 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "PQGate",
+          "version": "1.0.0",
+          "informationUri": "https://pqgate.dev",
+          "rules": [
+            {
+              "id": "PQG-BRK-002",
+              "name": "SHA-1",
+              "shortDescription": {
+                "text": "Broken hash algorithm (SHA-1)"
+              },
+              "fullDescription": {
+                "text": "SHA-1 suffers from chosen-prefix collision attacks (SHAttered) and is disallowed by NIST SP 800-131A and EU CRA. (OID: 1.3.14.3.2.26, NIST Quantum Security Level: 0)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "cnsa2"
+                ]
+              }
+            },
+            {
+              "id": "PQG-CERT-001",
+              "name": "RSA-2048",
+              "shortDescription": {
+                "text": "X.509 certificate uses RSA-2048 (expires after 2030!)"
+              },
+              "fullDescription": {
+                "text": "Certificate validity extends beyond NIST IR 8547 (2030) deprecation boundary (OID: 1.2.840.113549.1.1.1, NIST Quantum Security Level: 0)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "cnsa2"
+                ]
+              }
+            },
+            {
+              "id": "PQG-BRK-006",
+              "name": "TLS 1.0 / 1.1",
+              "shortDescription": {
+                "text": "Deprecated TLS 1.0 / 1.1 protocol enabled"
+              },
+              "fullDescription": {
+                "text": "RFC 8996 deprecates TLS 1.0 and 1.1; neither supports hybrid post-quantum key exchange. (OID: n/a, NIST Quantum Security Level: 0)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "cnsa2"
+                ]
+              }
+            },
+            {
+              "id": "PQG-BRK-001",
+              "name": "MD5",
+              "shortDescription": {
+                "text": "Broken hash algorithm (MD5)"
+              },
+              "fullDescription": {
+                "text": "MD5 is vulnerable to practical collision attacks (RFC 6151 / CWE-328) and fails EU CRA, BSI TR-02102, and CNSA 2.0. (OID: 1.2.840.113549.2.5, NIST Quantum Security Level: 0)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "cnsa2"
+                ]
+              }
+            },
+            {
+              "id": "PQG-FMW-001",
+              "name": "Firmware / Root-of-Trust Signing",
+              "shortDescription": {
+                "text": "Firmware / boot-signing workflow without SP 800-208 PQC signature"
+              },
+              "fullDescription": {
+                "text": "NSA PP-26-4956 (Dec 2, 2026) urges immediate prioritization of firmware roots of trust due to long hardware lifetimes. (OID: n/a, NIST Quantum Security Level: 0)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "cnsa2"
+                ]
+              }
+            },
+            {
+              "id": "PQG-ASY-002",
+              "name": "RSA-2048",
+              "shortDescription": {
+                "text": "Quantum-vulnerable RSA-2048 / RS256"
+              },
+              "fullDescription": {
+                "text": "Disallowed under CNSA 2.0 Jan 1, 2027 NSS gate; deprecated after 2030 and disallowed after 2035 under NIST IR 8547. (OID: 1.2.840.113549.1.1.1, NIST Quantum Security Level: 0)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "cnsa2"
+                ]
+              }
+            },
+            {
+              "id": "PQG-ASY-011",
+              "name": "ECDH",
+              "shortDescription": {
+                "text": "Classical ECDH / ECDHE key agreement"
+              },
+              "fullDescription": {
+                "text": "Classical elliptic-curve key agreement exposes long-lived confidentiality data to HNDL attacks. (OID: 1.2.840.10045.2.1, NIST Quantum Security Level: 0)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "cnsa2"
+                ]
+              }
+            },
+            {
+              "id": "PQG-ASY-006",
+              "name": "ECDSA (P-256)",
+              "shortDescription": {
+                "text": "Quantum-vulnerable ECDSA (P-256 / ES256)"
+              },
+              "fullDescription": {
+                "text": "Elliptic-curve signatures are broken by Shor’s algorithm; migrate to ML-DSA-87. (OID: 1.2.840.10045.3.1.7, NIST Quantum Security Level: 0)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "cnsa2"
+                ]
+              }
+            },
+            {
+              "id": "PQG-ASY-007",
+              "name": "ECDSA (P-384)",
+              "shortDescription": {
+                "text": "Quantum-vulnerable ECDSA (P-384 / P-521)"
+              },
+              "fullDescription": {
+                "text": "Legacy CNSA 1.0 elliptic curve; fails CNSA 2.0 post-quantum requirements. (OID: 1.3.132.0.34, NIST Quantum Security Level: 0)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "cnsa2"
+                ]
+              }
+            },
+            {
+              "id": "PQG-ASY-005",
+              "name": "RSA",
+              "shortDescription": {
+                "text": "Quantum-vulnerable RSA usage"
+              },
+              "fullDescription": {
+                "text": "RSA key generation, encryption, or signing is vulnerable to Shor’s algorithm and blocked by CNSA 2.0. (OID: 1.2.840.113549.1.1.1, NIST Quantum Security Level: 0)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "cnsa2"
+                ]
+              }
+            },
+            {
+              "id": "PQG-ASY-010",
+              "name": "X25519",
+              "shortDescription": {
+                "text": "Classical-only X25519 key agreement (HNDL exposed)"
+              },
+              "fullDescription": {
+                "text": "Without pairing ML-KEM, X25519 session keys can be harvested today and decrypted later by a CRQC. (OID: 1.3.101.110, NIST Quantum Security Level: 0)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "cnsa2"
+                ]
+              }
+            },
+            {
+              "id": "PQG-ASY-012",
+              "name": "Diffie-Hellman (DH)",
+              "shortDescription": {
+                "text": "Quantum-vulnerable Diffie-Hellman (DH)"
+              },
+              "fullDescription": {
+                "text": "Finite-field DH is vulnerable to Shor’s algorithm and fails CNSA 2.0 & NIST IR 8547. (OID: 1.2.840.113549.1.3.1, NIST Quantum Security Level: 0)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "cnsa2"
+                ]
+              }
+            },
+            {
+              "id": "PQG-CFG-002",
+              "name": "Classical SSH Kex",
+              "shortDescription": {
+                "text": "SSH KexAlgorithms omits post-quantum hybrid"
+              },
+              "fullDescription": {
+                "text": "Modern OpenSSH 10.0 emits store-now-decrypt-later warnings when mlkem768x25519-sha256 is absent. (OID: n/a, NIST Quantum Security Level: 0)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "cnsa2"
+                ]
+              }
+            },
+            {
+              "id": "PQG-ASY-009",
+              "name": "Ed25519",
+              "shortDescription": {
+                "text": "Quantum-vulnerable EdDSA (Ed25519 / Ed448)"
+              },
+              "fullDescription": {
+                "text": "Edwards-curve signatures are classically strong but broken by Shor’s algorithm under NIST IR 8547. (OID: 1.3.101.112, NIST Quantum Security Level: 0)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "cnsa2"
+                ]
+              }
+            },
+            {
+              "id": "PQG-CFG-001",
+              "name": "TLS 1.2 (Classical)",
+              "shortDescription": {
+                "text": "Classical TLS 1.2 without TLS 1.3 PQC hybrid path"
+              },
+              "fullDescription": {
+                "text": "TLS 1.2 cannot negotiate X25519MLKEM768 or SecP384r1MLKEM1024. Enable TLS 1.3 with hybrid groups. (OID: n/a, NIST Quantum Security Level: 0)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "cnsa2"
+                ]
+              }
+            },
+            {
+              "id": "PQG-SYM-001",
+              "name": "AES-128",
+              "shortDescription": {
+                "text": "AES-128 below CNSA 2.0 256-bit requirement"
+              },
+              "fullDescription": {
+                "text": "Grover’s algorithm halves effective symmetric brute-force margin; CNSA 2.0 mandates AES-256. (OID: 2.16.840.1.101.3.4.1.6, NIST Quantum Security Level: 1)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "cnsa2"
+                ]
+              }
+            },
+            {
+              "id": "PQG-SYM-002",
+              "name": "AES-256-CBC",
+              "shortDescription": {
+                "text": "Unauthenticated cipher mode (AES-256-CBC)"
+              },
+              "fullDescription": {
+                "text": "Key size is Grover-resistant, but CBC lacks authenticated encryption; prefer AES-256-GCM (BSI TR-02102). (OID: 2.16.840.1.101.3.4.1.42, NIST Quantum Security Level: 5)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "cnsa2"
+                ]
+              }
+            },
+            {
+              "id": "PQG-HSH-001",
+              "name": "SHA-256",
+              "shortDescription": {
+                "text": "SHA-256 below CNSA 2.0 minimum (SHA-384)"
+              },
+              "fullDescription": {
+                "text": "Acceptable for commercial workloads, but CNSA 2.0 mandates SHA-384 or SHA-512. (OID: 2.16.840.1.101.3.4.2.1, NIST Quantum Security Level: 2)"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "cnsa2"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "properties": {
+        "projectName": "defense-gateway",
+        "inputDigestSha256": "3a984a7d44bb584db574f8f8728a82d920923aeb9793e487d554a8eddf45fb25",
+        "policyScore": 0,
+        "overallVerdict": "critical"
+      },
+      "results": [
+        {
+          "ruleId": "PQG-BRK-002",
+          "level": "error",
+          "message": {
+            "text": "Broken hash algorithm (SHA-1) — SHA-1 suffers from chosen-prefix collision attacks (SHAttered) and is disallowed by NIST SP 800-131A and EU CRA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "firmware-sign.sh"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 37,
+                  "snippet": {
+                    "text": "firmware-sign --alg RSA-2048 --hash sha1 --in bootloader.bin --out bootloader.sig"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "algorithmId": "sha-1",
+            "oid": "1.3.14.3.2.26",
+            "quantumStatus": "broken-classical",
+            "nistQuantumSecurityLevel": 0,
+            "framework": "cnsa2"
+          }
+        },
+        {
+          "ruleId": "PQG-CERT-001",
+          "level": "error",
+          "message": {
+            "text": "X.509 certificate uses RSA-2048 (expires after 2030!) — Certificate validity extends beyond NIST IR 8547 (2030) deprecation boundary"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "gateway-rsa2048.pem"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "snippet": {
+                    "text": "CN=gw.sample-defense.example · Sig=sha256WithRSAEncryption · Valid until 2035-03-07"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "algorithmId": "rsa-2048",
+            "oid": "1.2.840.113549.1.1.1",
+            "quantumStatus": "quantum-vulnerable",
+            "nistQuantumSecurityLevel": 0,
+            "framework": "cnsa2"
+          }
+        },
+        {
+          "ruleId": "PQG-BRK-006",
+          "level": "error",
+          "message": {
+            "text": "Deprecated TLS 1.0 / 1.1 protocol enabled — RFC 8996 deprecates TLS 1.0 and 1.1; neither supports hybrid post-quantum key exchange."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "nginx.conf"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 19,
+                  "snippet": {
+                    "text": "ssl_protocols TLSv1.1 TLSv1.2;"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "algorithmId": "legacy-tls",
+            "quantumStatus": "broken-classical",
+            "nistQuantumSecurityLevel": 0,
+            "framework": "cnsa2"
+          }
+        },
+        {
+          "ruleId": "PQG-BRK-001",
+          "level": "error",
+          "message": {
+            "text": "Broken hash algorithm (MD5) — MD5 is vulnerable to practical collision attacks (RFC 6151 / CWE-328) and fails EU CRA, BSI TR-02102, and CNSA 2.0."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.go"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 10,
+                  "snippet": {
+                    "text": "\"crypto/md5\""
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "algorithmId": "md5",
+            "oid": "1.2.840.113549.2.5",
+            "quantumStatus": "broken-classical",
+            "nistQuantumSecurityLevel": 0,
+            "framework": "cnsa2"
+          }
+        },
+        {
+          "ruleId": "PQG-BRK-001",
+          "level": "error",
+          "message": {
+            "text": "Broken hash algorithm (MD5) — MD5 is vulnerable to practical collision attacks (RFC 6151 / CWE-328) and fails EU CRA, BSI TR-02102, and CNSA 2.0."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.go"
+                },
+                "region": {
+                  "startLine": 27,
+                  "startColumn": 12,
+                  "snippet": {
+                    "text": "legacy := md5.Sum(blob)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "algorithmId": "md5",
+            "oid": "1.2.840.113549.2.5",
+            "quantumStatus": "broken-classical",
+            "nistQuantumSecurityLevel": 0,
+            "framework": "cnsa2"
+          }
+        },
+        {
+          "ruleId": "PQG-FMW-001",
+          "level": "error",
+          "message": {
+            "text": "Firmware / boot-signing workflow without SP 800-208 PQC signature — NSA PP-26-4956 (Dec 2, 2026) urges immediate prioritization of firmware roots of trust due to long hardware lifetimes."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "firmware-sign.sh"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 36,
+                  "snippet": {
+                    "text": "echo \"Signing bootloader image for secure boot verification\""
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "algorithmId": "firmware-signing-ref",
+            "quantumStatus": "quantum-vulnerable",
+            "nistQuantumSecurityLevel": 0,
+            "framework": "cnsa2"
+          }
+        },
+        {
+          "ruleId": "PQG-ASY-002",
+          "level": "error",
+          "message": {
+            "text": "Quantum-vulnerable RSA-2048 / RS256 — Disallowed under CNSA 2.0 Jan 1, 2027 NSS gate; deprecated after 2030 and disallowed after 2035 under NIST IR 8547."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "firmware-sign.sh"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 21,
+                  "snippet": {
+                    "text": "firmware-sign --alg RSA-2048 --hash sha1 --in bootloader.bin --out bootloader.sig"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "algorithmId": "rsa-2048",
+            "oid": "1.2.840.113549.1.1.1",
+            "quantumStatus": "quantum-vulnerable",
+            "nistQuantumSecurityLevel": 0,
+            "framework": "cnsa2"
+          }
+        },
+        {
+          "ruleId": "PQG-FMW-001",
+          "level": "error",
+          "message": {
+            "text": "Firmware / boot-signing workflow without SP 800-208 PQC signature — NSA PP-26-4956 (Dec 2, 2026) urges immediate prioritization of firmware roots of trust due to long hardware lifetimes."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "firmware-sign.sh"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 1,
+                  "snippet": {
+                    "text": "firmware-sign --alg RSA-2048 --hash sha1 --in bootloader.bin --out bootloader.sig"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "algorithmId": "firmware-signing-ref",
+            "quantumStatus": "quantum-vulnerable",
+            "nistQuantumSecurityLevel": 0,
+            "framework": "cnsa2"
+          }
+        },
+        {
+          "ruleId": "PQG-ASY-011",
+          "level": "error",
+          "message": {
+            "text": "Classical ECDH / ECDHE key agreement — Classical elliptic-curve key agreement exposes long-lived confidentiality data to HNDL attacks."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "nginx.conf"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 17,
+                  "snippet": {
+                    "text": "ssl_ciphers ECDHE-RSA-AES128-GCM-SHA256:HIGH;"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "algorithmId": "ecdh",
+            "oid": "1.2.840.10045.2.1",
+            "quantumStatus": "quantum-vulnerable",
+            "nistQuantumSecurityLevel": 0,
+            "framework": "cnsa2"
+          }
+        },
+        {
+          "ruleId": "PQG-ASY-006",
+          "level": "error",
+          "message": {
+            "text": "Quantum-vulnerable ECDSA (P-256 / ES256) — Elliptic-curve signatures are broken by Shor’s algorithm; migrate to ML-DSA-87."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "nginx.conf"
+                },
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 20,
+                  "snippet": {
+                    "text": "ssl_ecdh_curve prime256v1:secp384r1;"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "algorithmId": "ecdsa-p256",
+            "oid": "1.2.840.10045.3.1.7",
+            "quantumStatus": "quantum-vulnerable",
+            "nistQuantumSecurityLevel": 0,
+            "framework": "cnsa2"
+          }
+        },
+        {
+          "ruleId": "PQG-ASY-007",
+          "level": "error",
+          "message": {
+            "text": "Quantum-vulnerable ECDSA (P-384 / P-521) — Legacy CNSA 1.0 elliptic curve; fails CNSA 2.0 post-quantum requirements."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "nginx.conf"
+                },
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 31,
+                  "snippet": {
+                    "text": "ssl_ecdh_curve prime256v1:secp384r1;"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "algorithmId": "ecdsa-p384",
+            "oid": "1.3.132.0.34",
+            "quantumStatus": "quantum-vulnerable",
+            "nistQuantumSecurityLevel": 0,
+            "framework": "cnsa2"
+          }
+        },
+        {
+          "ruleId": "PQG-ASY-005",
+          "level": "error",
+          "message": {
+            "text": "Quantum-vulnerable RSA usage — RSA key generation, encryption, or signing is vulnerable to Shor’s algorithm and blocked by CNSA 2.0."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.go"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 3,
+                  "snippet": {
+                    "text": "\"crypto/rsa\""
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "algorithmId": "rsa-generic",
+            "oid": "1.2.840.113549.1.1.1",
+            "quantumStatus": "quantum-vulnerable",
+            "nistQuantumSecurityLevel": 0,
+            "framework": "cnsa2"
+          }
+        },
+        {
+          "ruleId": "PQG-ASY-010",
+          "level": "error",
+          "message": {
+            "text": "Classical-only X25519 key agreement (HNDL exposed) — Without pairing ML-KEM, X25519 session keys can be harvested today and decrypted later by a CRQC."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.go"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 8,
+                  "snippet": {
+                    "text": "tls.X25519,"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "algorithmId": "x25519",
+            "oid": "1.3.101.110",
+            "quantumStatus": "quantum-vulnerable",
+            "nistQuantumSecurityLevel": 0,
+            "framework": "cnsa2"
+          }
+        },
+        {
+          "ruleId": "PQG-ASY-002",
+          "level": "error",
+          "message": {
+            "text": "Quantum-vulnerable RSA-2048 / RS256 — Disallowed under CNSA 2.0 Jan 1, 2027 NSS gate; deprecated after 2030 and disallowed after 2035 under NIST IR 8547."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.go"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 9,
+                  "snippet": {
+                    "text": "return rsa.GenerateKey(rand.Reader, 2048)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "algorithmId": "rsa-2048",
+            "oid": "1.2.840.113549.1.1.1",
+            "quantumStatus": "quantum-vulnerable",
+            "nistQuantumSecurityLevel": 0,
+            "framework": "cnsa2"
+          }
+        },
+        {
+          "ruleId": "PQG-ASY-010",
+          "level": "error",
+          "message": {
+            "text": "Classical-only X25519 key agreement (HNDL exposed) — Without pairing ML-KEM, X25519 session keys can be harvested today and decrypted later by a CRQC."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sshd_config"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 15,
+                  "snippet": {
+                    "text": "KexAlgorithms curve25519-sha256,diffie-hellman-group14-sha256"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "algorithmId": "x25519",
+            "oid": "1.3.101.110",
+            "quantumStatus": "quantum-vulnerable",
+            "nistQuantumSecurityLevel": 0,
+            "framework": "cnsa2"
+          }
+        },
+        {
+          "ruleId": "PQG-ASY-012",
+          "level": "error",
+          "message": {
+            "text": "Quantum-vulnerable Diffie-Hellman (DH) — Finite-field DH is vulnerable to Shor’s algorithm and fails CNSA 2.0 & NIST IR 8547."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sshd_config"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 33,
+                  "snippet": {
+                    "text": "KexAlgorithms curve25519-sha256,diffie-hellman-group14-sha256"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "algorithmId": "dh",
+            "oid": "1.2.840.113549.1.3.1",
+            "quantumStatus": "quantum-vulnerable",
+            "nistQuantumSecurityLevel": 0,
+            "framework": "cnsa2"
+          }
+        },
+        {
+          "ruleId": "PQG-CFG-002",
+          "level": "error",
+          "message": {
+            "text": "SSH KexAlgorithms omits post-quantum hybrid — Modern OpenSSH 10.0 emits store-now-decrypt-later warnings when mlkem768x25519-sha256 is absent."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sshd_config"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 1,
+                  "snippet": {
+                    "text": "KexAlgorithms curve25519-sha256,diffie-hellman-group14-sha256"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "algorithmId": "legacy-ssh-kex",
+            "quantumStatus": "quantum-vulnerable",
+            "nistQuantumSecurityLevel": 0,
+            "framework": "cnsa2"
+          }
+        },
+        {
+          "ruleId": "PQG-ASY-009",
+          "level": "error",
+          "message": {
+            "text": "Quantum-vulnerable EdDSA (Ed25519 / Ed448) — Edwards-curve signatures are classically strong but broken by Shor’s algorithm under NIST IR 8547."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sshd_config"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 19,
+                  "snippet": {
+                    "text": "HostKeyAlgorithms ssh-ed25519,ssh-rsa"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "algorithmId": "ed25519",
+            "oid": "1.3.101.112",
+            "quantumStatus": "quantum-vulnerable",
+            "nistQuantumSecurityLevel": 0,
+            "framework": "cnsa2"
+          }
+        },
+        {
+          "ruleId": "PQG-CFG-001",
+          "level": "warning",
+          "message": {
+            "text": "Classical TLS 1.2 without TLS 1.3 PQC hybrid path — TLS 1.2 cannot negotiate X25519MLKEM768 or SecP384r1MLKEM1024. Enable TLS 1.3 with hybrid groups."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "nginx.conf"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 27,
+                  "snippet": {
+                    "text": "ssl_protocols TLSv1.1 TLSv1.2;"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "algorithmId": "tls-12",
+            "quantumStatus": "quantum-vulnerable",
+            "nistQuantumSecurityLevel": 0,
+            "framework": "cnsa2"
+          }
+        },
+        {
+          "ruleId": "PQG-SYM-001",
+          "level": "warning",
+          "message": {
+            "text": "AES-128 below CNSA 2.0 256-bit requirement — Grover’s algorithm halves effective symmetric brute-force margin; CNSA 2.0 mandates AES-256."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "nginx.conf"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 27,
+                  "snippet": {
+                    "text": "ssl_ciphers ECDHE-RSA-AES128-GCM-SHA256:HIGH;"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "algorithmId": "aes-128",
+            "oid": "2.16.840.1.101.3.4.1.6",
+            "quantumStatus": "classical-cnsa-gap",
+            "nistQuantumSecurityLevel": 1,
+            "framework": "cnsa2"
+          }
+        },
+        {
+          "ruleId": "PQG-CFG-001",
+          "level": "warning",
+          "message": {
+            "text": "Classical TLS 1.2 without TLS 1.3 PQC hybrid path — TLS 1.2 cannot negotiate X25519MLKEM768 or SecP384r1MLKEM1024. Enable TLS 1.3 with hybrid groups."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.go"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 19,
+                  "snippet": {
+                    "text": "MinVersion: tls.VersionTLS12,"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "algorithmId": "tls-12",
+            "quantumStatus": "quantum-vulnerable",
+            "nistQuantumSecurityLevel": 0,
+            "framework": "cnsa2"
+          }
+        },
+        {
+          "ruleId": "PQG-SYM-001",
+          "level": "warning",
+          "message": {
+            "text": "AES-128 below CNSA 2.0 256-bit requirement — Grover’s algorithm halves effective symmetric brute-force margin; CNSA 2.0 mandates AES-256."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sshd_config"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 9,
+                  "snippet": {
+                    "text": "Ciphers aes128-ctr,aes256-cbc"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "algorithmId": "aes-128",
+            "oid": "2.16.840.1.101.3.4.1.6",
+            "quantumStatus": "classical-cnsa-gap",
+            "nistQuantumSecurityLevel": 1,
+            "framework": "cnsa2"
+          }
+        },
+        {
+          "ruleId": "PQG-SYM-002",
+          "level": "warning",
+          "message": {
+            "text": "Unauthenticated cipher mode (AES-256-CBC) — Key size is Grover-resistant, but CBC lacks authenticated encryption; prefer AES-256-GCM (BSI TR-02102)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sshd_config"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 20,
+                  "snippet": {
+                    "text": "Ciphers aes128-ctr,aes256-cbc"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "algorithmId": "aes-256-cbc",
+            "oid": "2.16.840.1.101.3.4.1.42",
+            "quantumStatus": "classical-cnsa-gap",
+            "nistQuantumSecurityLevel": 5,
+            "framework": "cnsa2"
+          }
+        },
+        {
+          "ruleId": "PQG-HSH-001",
+          "level": "note",
+          "message": {
+            "text": "SHA-256 below CNSA 2.0 minimum (SHA-384) — Acceptable for commercial workloads, but CNSA 2.0 mandates SHA-384 or SHA-512."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "nginx.conf"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 38,
+                  "snippet": {
+                    "text": "ssl_ciphers ECDHE-RSA-AES128-GCM-SHA256:HIGH;"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "algorithmId": "sha-256",
+            "oid": "2.16.840.1.101.3.4.2.1",
+            "quantumStatus": "classical-cnsa-gap",
+            "nistQuantumSecurityLevel": 2,
+            "framework": "cnsa2"
+          }
+        },
+        {
+          "ruleId": "PQG-HSH-001",
+          "level": "note",
+          "message": {
+            "text": "SHA-256 below CNSA 2.0 minimum (SHA-384) — Acceptable for commercial workloads, but CNSA 2.0 mandates SHA-384 or SHA-512."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.go"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 10,
+                  "snippet": {
+                    "text": "\"crypto/sha256\""
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "algorithmId": "sha-256",
+            "oid": "2.16.840.1.101.3.4.2.1",
+            "quantumStatus": "classical-cnsa-gap",
+            "nistQuantumSecurityLevel": 2,
+            "framework": "cnsa2"
+          }
+        },
+        {
+          "ruleId": "PQG-HSH-001",
+          "level": "note",
+          "message": {
+            "text": "SHA-256 below CNSA 2.0 minimum (SHA-384) — Acceptable for commercial workloads, but CNSA 2.0 mandates SHA-384 or SHA-512."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.go"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 9,
+                  "snippet": {
+                    "text": "sum := sha256.Sum256(blob)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "algorithmId": "sha-256",
+            "oid": "2.16.840.1.101.3.4.2.1",
+            "quantumStatus": "classical-cnsa-gap",
+            "nistQuantumSecurityLevel": 2,
+            "framework": "cnsa2"
+          }
+        },
+        {
+          "ruleId": "PQG-HSH-001",
+          "level": "note",
+          "message": {
+            "text": "SHA-256 below CNSA 2.0 minimum (SHA-384) — Acceptable for commercial workloads, but CNSA 2.0 mandates SHA-384 or SHA-512."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sshd_config"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 26,
+                  "snippet": {
+                    "text": "KexAlgorithms curve25519-sha256,diffie-hellman-group14-sha256"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "algorithmId": "sha-256",
+            "oid": "2.16.840.1.101.3.4.2.1",
+            "quantumStatus": "classical-cnsa-gap",
+            "nistQuantumSecurityLevel": 2,
+            "framework": "cnsa2"
+          }
+        }
+      ]
+    }
+  ]
+}

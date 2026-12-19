@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>PQGate Procurement Readiness Dossier — defense-gateway</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif; color: #0B1220; margin: 0; padding: 36px; background: #fff; line-height: 1.45; }
+  header { border-bottom: 2px solid #0B1220; padding-bottom: 18px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+  h1 { margin: 0; font-size: 24px; letter-spacing: -0.02em; }
+  h2 { font-size: 16px; margin: 28px 0 10px; border-bottom: 1px solid #DCE2E9; padding-bottom: 6px; }
+  .meta { font-size: 12px; color: #475569; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0; }
+  .card { border: 1px solid #DCE2E9; border-radius: 6px; padding: 14px; background: #F8FAFC; }
+  .score { font-size: 28px; font-weight: 700; margin: 4px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 11.5px; margin-top: 8px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid #E2E8F0; vertical-align: top; }
+  th { background: #F1F5F9; font-weight: 600; color: #334155; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: 10.5px; background: #F1F5F9; padding: 1px 4px; border-radius: 3px; }
+  .pill { font-weight: 600; font-size: 10.5px; text-transform: uppercase; }
+  .note { background: #EFF6FF; border-left: 3px solid #0B4F9E; padding: 10px 14px; font-size: 12px; color: #1E3A8A; margin: 16px 0; }
+  @media print { body { padding: 18px; } .no-print { display: none; } }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:#0B4F9E;text-transform:uppercase;">PQGate Cryptographic Readiness Dossier</div>
+      <h1>defense-gateway</h1>
+      <div class="meta">Generated: 2026-12-19T09:17:38.747Z · Files Scanned: 6 · Zero-Telemetry Local Execution</div>
+    </div>
+    <div style="text-align:right">
+      <div class="meta">SHA-256 Input Digest</div>
+      <div class="meta" style="font-size:10px;max-width:290px;word-break:break-all">3a984a7d44bb584db574f8f8728a82d920923aeb9793e487d554a8eddf45fb25</div>
+    </div>
+  </header>
+
+  <div class="note">
+    <strong>Regulatory Context (Verified Dec 2026):</strong> NSA Advisory <strong>PP-26-4956</strong> (Dec 2, 2026) urges immediate acceleration to Post-Quantum Cryptography ahead of the <strong>CNSA 2.0 Jan 1, 2027</strong> NSS procurement gate. Note: This engineering dossier is an automated technical evidence package, not a legal opinion or accredited FIPS 140-3 laboratory certification.
+  </div>
+
+  <div class="grid">
+    <div class="card">
+          <div style="font-size:11px;font-weight:600;color:#475569">CNSA 2.0</div>
+          <div class="score" style="color:#BE123C">0<span style="font-size:13px;color:#64748B">/100</span></div>
+          <div class="pill" style="color:#BE123C">critical · 27 blocking</div>
+          <div style="font-size:10px;color:#64748B;margin-top:4px">Jan 1, 2027 (New NSS Acquisitions)</div>
+        </div>
+<div class="card">
+          <div style="font-size:11px;font-weight:600;color:#475569">NIST IR 8547</div>
+          <div class="score" style="color:#BE123C">31<span style="font-size:13px;color:#64748B">/100</span></div>
+          <div class="pill" style="color:#BE123C">critical · 18 blocking</div>
+          <div style="font-size:10px;color:#64748B;margin-top:4px">2030 Deprecated / 2035 Disallowed</div>
+        </div>
+<div class="card">
+          <div style="font-size:11px;font-weight:600;color:#475569">EU CRA</div>
+          <div class="score" style="color:#BE123C">51<span style="font-size:13px;color:#64748B">/100</span></div>
+          <div class="pill" style="color:#BE123C">critical · 4 blocking</div>
+          <div style="font-size:10px;color:#64748B;margin-top:4px">Art. 14 Active (Sep 11, 2026) · Full Dec 11, 2027</div>
+        </div>
+<div class="card">
+          <div style="font-size:11px;font-weight:600;color:#475569">BSI TR-02102</div>
+          <div class="score" style="color:#BE123C">45<span style="font-size:13px;color:#64748B">/100</span></div>
+          <div class="pill" style="color:#BE123C">critical · 8 blocking</div>
+          <div style="font-size:10px;color:#64748B;margin-top:4px">Continuous Annual Review</div>
+        </div>
+  </div>
+
+  <h2>Mosca’s Theorem (X + Y &gt; Z) HNDL Exposure Queue</h2>
+  <table>
+    <thead><tr><th>Asset / Context</th><th>Shelf-Life (X)</th><th>Migration (Y)</th><th>Horizon (Z)</th><th>Margin</th><th>Wave</th></tr></thead>
+    <tbody><tr>
+        <td><strong>SHA-1</strong><br><small>firmware-signing</small></td>
+        <td>15y</td>
+        <td>4y</td>
+        <td>8y</td>
+        <td style="color:#BE123C;font-weight:600">-11y</td>
+        <td>Wave 0 (Immediate)</td>
+      </tr>
+<tr>
+        <td><strong>MD5</strong><br><small>hashing</small></td>
+        <td>8y</td>
+        <td>1.2y</td>
+        <td>8y</td>
+        <td style="color:#BE123C;font-weight:600">-1.2y</td>
+        <td>Wave 0 (Immediate)</td>
+      </tr>
+<tr>
+        <td><strong>TLS 1.0 / 1.1</strong><br><small>tls-config</small></td>
+        <td>7y</td>
+        <td>1.2y</td>
+        <td>8y</td>
+        <td style="color:#BE123C;font-weight:600">-0.2y</td>
+        <td>Wave 0 (Immediate)</td>
+      </tr>
+<tr>
+        <td><strong>RSA-2048</strong><br><small>firmware-signing</small></td>
+        <td>15y</td>
+        <td>4y</td>
+        <td>8y</td>
+        <td style="color:#BE123C;font-weight:600">-11y</td>
+        <td>Wave 0 (Immediate)</td>
+      </tr>
+<tr>
+        <td><strong>Firmware / Root-of-Trust Signing</strong><br><small>firmware-signing</small></td>
+        <td>15y</td>
+        <td>4y</td>
+        <td>8y</td>
+        <td style="color:#BE123C;font-weight:600">-11y</td>
+        <td>Wave 0 (Immediate)</td>
+      </tr>
+<tr>
+        <td><strong>X25519</strong><br><small>key-exchange</small></td>
+        <td>10y</td>
+        <td>1.2y</td>
+        <td>8y</td>
+        <td style="color:#BE123C;font-weight:600">-3.2y</td>
+        <td>Wave 0 (Immediate)</td>
+      </tr>
+<tr>
+        <td><strong>X25519</strong><br><small>ssh-config</small></td>
+        <td>10y</td>
+        <td>1.2y</td>
+        <td>8y</td>
+        <td style="color:#BE123C;font-weight:600">-3.2y</td>
+        <td>Wave 0 (Immediate)</td>
+      </tr>
+<tr>
+        <td><strong>Diffie-Hellman (DH)</strong><br><small>ssh-config</small></td>
+        <td>10y</td>
+        <td>1.2y</td>
+        <td>8y</td>
+        <td style="color:#BE123C;font-weight:600">-3.2y</td>
+        <td>Wave 0 (Immediate)</td>
+      </tr>
+<tr>
+        <td><strong>Classical SSH Kex</strong><br><small>ssh-config</small></td>
+        <td>10y</td>
+        <td>1.2y</td>
+        <td>8y</td>
+        <td style="color:#BE123C;font-weight:600">-3.2y</td>
+        <td>Wave 0 (Immediate)</td>
+      </tr>
+<tr>
+        <td><strong>Ed25519</strong><br><small>ssh-config</small></td>
+        <td>10y</td>
+        <td>1.2y</td>
+        <td>8y</td>
+        <td style="color:#BE123C;font-weight:600">-3.2y</td>
+        <td>Wave 0 (Immediate)</td>
+      </tr>
+<tr>
+        <td><strong>RSA</strong><br><small>digital-signature</small></td>
+        <td>8y</td>
+        <td>2y</td>
+        <td>8y</td>
+        <td style="color:#BE123C;font-weight:600">-2y</td>
+        <td>Wave 0 (Immediate)</td>
+      </tr>
+<tr>
+        <td><strong>RSA-2048</strong><br><small>digital-signature</small></td>
+        <td>8y</td>
+        <td>2y</td>
+        <td>8y</td>
+        <td style="color:#BE123C;font-weight:600">-2y</td>
+        <td>Wave 0 (Immediate)</td>
+      </tr>
+<tr>
+        <td><strong>TLS 1.2 (Classical)</strong><br><small>tls-config</small></td>
+        <td>7y</td>
+        <td>1.5y</td>
+        <td>8y</td>
+        <td style="color:#BE123C;font-weight:600">-0.5y</td>
+        <td>Wave 0 (Immediate)</td>
+      </tr>
+<tr>
+        <td><strong>ECDH</strong><br><small>tls-config</small></td>
+        <td>7y</td>
+        <td>1.2y</td>
+        <td>8y</td>
+        <td style="color:#BE123C;font-weight:600">-0.2y</td>
+        <td>Wave 0 (Immediate)</td>
+      </tr>
+<tr>
+        <td><strong>ECDSA (P-256)</strong><br><small>tls-config</small></td>
+        <td>7y</td>
+        <td>1.2y</td>
+        <td>8y</td>
+        <td style="color:#BE123C;font-weight:600">-0.2y</td>
+        <td>Wave 0 (Immediate)</td>
+      </tr>
+<tr>
+        <td><strong>ECDSA (P-384)</strong><br><small>tls-config</small></td>
+        <td>7y</td>
+        <td>1.2y</td>
+        <td>8y</td>
+        <td style="color:#BE123C;font-weight:600">-0.2y</td>
+        <td>Wave 0 (Immediate)</td>
+      </tr>
+<tr>
+        <td><strong>RSA-2048</strong><br><small>certificate</small></td>
+        <td>5y</td>
+        <td>2y</td>
+        <td>8y</td>
+        <td style="color:#047857;font-weight:600">+1y</td>
+        <td>Wave 1 (Pre-2027)</td>
+      </tr>
+<tr>
+        <td><strong>SHA-256</strong><br><small>ssh-config</small></td>
+        <td>10y</td>
+        <td>1.2y</td>
+        <td>8y</td>
+        <td style="color:#BE123C;font-weight:600">-3.2y</td>
+        <td>Wave 1 (Pre-2027)</td>
+      </tr>
+<tr>
+        <td><strong>SHA-256</strong><br><small>hashing</small></td>
+        <td>8y</td>
+        <td>1.2y</td>
+        <td>8y</td>
+        <td style="color:#BE123C;font-weight:600">-1.2y</td>
+        <td>Wave 1 (Pre-2027)</td>
+      </tr>
+<tr>
+        <td><strong>AES-128</strong><br><small>tls-config</small></td>
+        <td>7y</td>
+        <td>1.2y</td>
+        <td>8y</td>
+        <td style="color:#BE123C;font-weight:600">-0.2y</td>
+        <td>Wave 1 (Pre-2027)</td>
+      </tr>
+<tr>
+        <td><strong>SHA-256</strong><br><small>tls-config</small></td>
+        <td>7y</td>
+        <td>1.2y</td>
+        <td>8y</td>
+        <td style="color:#BE123C;font-weight:600">-0.2y</td>
+        <td>Wave 1 (Pre-2027)</td>
+      </tr>
+<tr>
+        <td><strong>AES-128</strong><br><small>jwt-auth</small></td>
+        <td>1y</td>
+        <td>0.8y</td>
+        <td>8y</td>
+        <td style="color:#047857;font-weight:600">+6.2y</td>
+        <td>Wave 1 (Pre-2027)</td>
+      </tr>
+<tr>
+        <td><strong>AES-256-CBC</strong><br><small>jwt-auth</small></td>
+        <td>1y</td>
+        <td>0.8y</td>
+        <td>8y</td>
+        <td style="color:#047857;font-weight:600">+6.2y</td>
+        <td>Wave 1 (Pre-2027)</td>
+      </tr>
+<tr>
+        <td><strong>SHA-384</strong><br><small>hashing</small></td>
+        <td>8y</td>
+        <td>1.2y</td>
+        <td>8y</td>
+        <td style="color:#BE123C;font-weight:600">-1.2y</td>
+        <td>Wave 3 (Monitor)</td>
+      </tr>
+<tr>
+        <td><strong>AES-256-GCM</strong><br><small>jwt-auth</small></td>
+        <td>1y</td>
+        <td>0.8y</td>
+        <td>8y</td>
+        <td style="color:#047857;font-weight:600">+6.2y</td>
+        <td>Wave 3 (Monitor)</td>
+      </tr></tbody>
+  </table>
+
+  <h2>Discovered Cryptographic Inventory (30 findings · showing up to 120)</h2>
+  <table>
+    <thead><tr><th>Rule</th><th>Algorithm / OID</th><th>QSL</th><th>Status</th><th>Location</th><th>Finding</th></tr></thead>
+    <tbody><tr>
+        <td><code>PQG-BRK-002</code></td>
+        <td><strong>SHA-1</strong><br><small>1.3.14.3.2.26</small></td>
+        <td>0</td>
+        <td><span class="pill" style="color:#BE123C">broken-classical</span></td>
+        <td><code>firmware-sign.sh:5</code></td>
+        <td>Broken hash algorithm (SHA-1)</td>
+      </tr>
+<tr>
+        <td><code>PQG-CERT-001</code></td>
+        <td><strong>RSA-2048</strong><br><small>1.2.840.113549.1.1.1</small></td>
+        <td>0</td>
+        <td><span class="pill" style="color:#BE123C">quantum-vulnerable</span></td>
+        <td><code>gateway-rsa2048.pem:1</code></td>
+        <td>X.509 certificate uses RSA-2048 (expires after 2030!)</td>
+      </tr>
+<tr>
+        <td><code>PQG-BRK-006</code></td>
+        <td><strong>TLS 1.0 / 1.1</strong><br><small>—</small></td>
+        <td>0</td>
+        <td><span class="pill" style="color:#BE123C">broken-classical</span></td>
+        <td><code>nginx.conf:5</code></td>
+        <td>Deprecated TLS 1.0 / 1.1 protocol enabled</td>
+      </tr>
+<tr>
+        <td><code>PQG-BRK-001</code></td>
+        <td><strong>MD5</strong><br><small>1.2.840.113549.2.5</small></td>
+        <td>0</td>
+        <td><span class="pill" style="color:#BE123C">broken-classical</span></td>
+        <td><code>server.go:4</code></td>
+        <td>Broken hash algorithm (MD5)</td>
+      </tr>
+<tr>
+        <td><code>PQG-BRK-001</code></td>
+        <td><strong>MD5</strong><br><small>1.2.840.113549.2.5</small></td>
+        <td>0</td>
+        <td><span class="pill" style="color:#BE123C">broken-classical</span></td>
+        <td><code>server.go:27</code></td>
+        <td>Broken hash algorithm (MD5)</td>
+      </tr>
+<tr>
+        <td><code>PQG-FMW-001</code></td>
+        <td><strong>Firmware / Root-of-Trust Signing</strong><br><small>—</small></td>
+        <td>0</td>
+        <td><span class="pill" style="color:#BE123C">quantum-vulnerable</span></td>
+        <td><code>firmware-sign.sh:4</code></td>
+        <td>Firmware / boot-signing workflow without SP 800-208 PQC signature</td>
+      </tr>
+<tr>
+        <td><code>PQG-ASY-002</code></td>
+        <td><strong>RSA-2048</strong><br><small>1.2.840.113549.1.1.1</small></td>
+        <td>0</td>
+        <td><span class="pill" style="color:#BE123C">quantum-vulnerable</span></td>
+        <td><code>firmware-sign.sh:5</code></td>
+        <td>Quantum-vulnerable RSA-2048 / RS256</td>
+      </tr>
+<tr>
+        <td><code>PQG-FMW-001</code></td>
+        <td><strong>Firmware / Root-of-Trust Signing</strong><br><small>—</small></td>
+        <td>0</td>
+        <td><span class="pill" style="color:#BE123C">quantum-vulnerable</span></td>
+        <td><code>firmware-sign.sh:5</code></td>
+        <td>Firmware / boot-signing workflow without SP 800-208 PQC signature</td>
+      </tr>
+<tr>
+        <td><code>PQG-ASY-011</code></td>
+        <td><strong>ECDH</strong><br><small>1.2.840.10045.2.1</small></td>
+        <td>0</td>
+        <td><span class="pill" style="color:#BE123C">quantum-vulnerable</span></td>
+        <td><code>nginx.conf:6</code></td>
+        <td>Classical ECDH / ECDHE key agreement</td>
+      </tr>
+<tr>
+        <td><code>PQG-ASY-006</code></td>
+        <td><strong>ECDSA (P-256)</strong><br><small>1.2.840.10045.3.1.7</small></td>
+        <td>0</td>
+        <td><span class="pill" style="color:#BE123C">quantum-vulnerable</span></td>
+        <td><code>nginx.conf:7</code></td>
+        <td>Quantum-vulnerable ECDSA (P-256 / ES256)</td>
+      </tr>
+<tr>
+        <td><code>PQG-ASY-007</code></td>
+        <td><strong>ECDSA (P-384)</strong><br><small>1.3.132.0.34</small></td>
+        <td>0</td>
+        <td><span class="pill" style="color:#BE123C">quantum-vulnerable</span></td>
+        <td><code>nginx.conf:7</code></td>
+        <td>Quantum-vulnerable ECDSA (P-384 / P-521)</td>
+      </tr>
+<tr>
+        <td><code>PQG-ASY-005</code></td>
+        <td><strong>RSA</strong><br><small>1.2.840.113549.1.1.1</small></td>
+        <td>0</td>
+        <td><span class="pill" style="color:#BE123C">quantum-vulnerable</span></td>
+        <td><code>server.go:5</code></td>
+        <td>Quantum-vulnerable RSA usage</td>
+      </tr>
+<tr>
+        <td><code>PQG-ASY-010</code></td>
+        <td><strong>X25519</strong><br><small>1.3.101.110</small></td>
+        <td>0</td>
+        <td><span class="pill" style="color:#BE123C">quantum-vulnerable</span></td>
+        <td><code>server.go:17</code></td>
+        <td>Classical-only X25519 key agreement (HNDL exposed)</td>
+      </tr>
+<tr>
+        <td><code>PQG-ASY-002</code></td>
+        <td><strong>RSA-2048</strong><br><small>1.2.840.113549.1.1.1</small></td>
+        <td>0</td>
+        <td><span class="pill" style="color:#BE123C">quantum-vulnerable</span></td>
+        <td><code>server.go:23</code></td>
+        <td>Quantum-vulnerable RSA-2048 / RS256</td>
+      </tr>
+<tr>
+        <td><code>PQG-ASY-010</code></td>
+        <td><strong>X25519</strong><br><small>1.3.101.110</small></td>
+        <td>0</td>
+        <td><span class="pill" style="color:#BE123C">quantum-vulnerable</span></td>
+        <td><code>sshd_config:4</code></td>
+        <td>Classical-only X25519 key agreement (HNDL exposed)</td>
+      </tr>
+<tr>
+        <td><code>PQG-ASY-012</code></td>
+        <td><strong>Diffie-Hellman (DH)</strong><br><small>1.2.840.113549.1.3.1</small></td>
+        <td>0</td>
+        <td><span class="pill" style="color:#BE123C">quantum-vulnerable</span></td>
+        <td><code>sshd_config:4</code></td>
+        <td>Quantum-vulnerable Diffie-Hellman (DH)</td>
+      </tr>
+<tr>
+        <td><code>PQG-CFG-002</code></td>
+        <td><strong>Classical SSH Kex</strong><br><small>—</small></td>
+        <td>0</td>
+        <td><span class="pill" style="color:#BE123C">quantum-vulnerable</span></td>
+        <td><code>sshd_config:4</code></td>
+        <td>SSH KexAlgorithms omits post-quantum hybrid</td>
+      </tr>
+<tr>
+        <td><code>PQG-ASY-009</code></td>
+        <td><strong>Ed25519</strong><br><small>1.3.101.112</small></td>
+        <td>0</td>
+        <td><span class="pill" style="color:#BE123C">quantum-vulnerable</span></td>
+        <td><code>sshd_config:6</code></td>
+        <td>Quantum-vulnerable EdDSA (Ed25519 / Ed448)</td>
+      </tr>
+<tr>
+        <td><code>PQG-CFG-001</code></td>
+        <td><strong>TLS 1.2 (Classical)</strong><br><small>—</small></td>
+        <td>0</td>
+        <td><span class="pill" style="color:#BE123C">quantum-vulnerable</span></td>
+        <td><code>nginx.conf:5</code></td>
+        <td>Classical TLS 1.2 without TLS 1.3 PQC hybrid path</td>
+      </tr>
+<tr>
+        <td><code>PQG-SYM-001</code></td>
+        <td><strong>AES-128</strong><br><small>2.16.840.1.101.3.4.1.6</small></td>
+        <td>1</td>
+        <td><span class="pill" style="color:#B45309">classical-cnsa-gap</span></td>
+        <td><code>nginx.conf:6</code></td>
+        <td>AES-128 below CNSA 2.0 256-bit requirement</td>
+      </tr>
+<tr>
+        <td><code>PQG-CFG-001</code></td>
+        <td><strong>TLS 1.2 (Classical)</strong><br><small>—</small></td>
+        <td>0</td>
+        <td><span class="pill" style="color:#BE123C">quantum-vulnerable</span></td>
+        <td><code>server.go:14</code></td>
+        <td>Classical TLS 1.2 without TLS 1.3 PQC hybrid path</td>
+      </tr>
+<tr>
+        <td><code>PQG-SYM-001</code></td>
+        <td><strong>AES-128</strong><br><small>2.16.840.1.101.3.4.1.6</small></td>
+        <td>1</td>
+        <td><span class="pill" style="color:#B45309">classical-cnsa-gap</span></td>
+        <td><code>sshd_config:5</code></td>
+        <td>AES-128 below CNSA 2.0 256-bit requirement</td>
+      </tr>
+<tr>
+        <td><code>PQG-SYM-002</code></td>
+        <td><strong>AES-256-CBC</strong><br><small>2.16.840.1.101.3.4.1.42</small></td>
+        <td>5</td>
+        <td><span class="pill" style="color:#B45309">classical-cnsa-gap</span></td>
+        <td><code>sshd_config:5</code></td>
+        <td>Unauthenticated cipher mode (AES-256-CBC)</td>
+      </tr>
+<tr>
+        <td><code>PQG-HSH-001</code></td>
+        <td><strong>SHA-256</strong><br><small>2.16.840.1.101.3.4.2.1</small></td>
+        <td>2</td>
+        <td><span class="pill" style="color:#B45309">classical-cnsa-gap</span></td>
+        <td><code>nginx.conf:6</code></td>
+        <td>SHA-256 below CNSA 2.0 minimum (SHA-384)</td>
+      </tr>
+<tr>
+        <td><code>PQG-HSH-001</code></td>
+        <td><strong>SHA-256</strong><br><small>2.16.840.1.101.3.4.2.1</small></td>
+        <td>2</td>
+        <td><span class="pill" style="color:#B45309">classical-cnsa-gap</span></td>
+        <td><code>server.go:6</code></td>
+        <td>SHA-256 below CNSA 2.0 minimum (SHA-384)</td>
+      </tr>
+<tr>
+        <td><code>PQG-HSH-001</code></td>
+        <td><strong>SHA-256</strong><br><small>2.16.840.1.101.3.4.2.1</small></td>
+        <td>2</td>
+        <td><span class="pill" style="color:#B45309">classical-cnsa-gap</span></td>
+        <td><code>server.go:28</code></td>
+        <td>SHA-256 below CNSA 2.0 minimum (SHA-384)</td>
+      </tr>
+<tr>
+        <td><code>PQG-HSH-001</code></td>
+        <td><strong>SHA-256</strong><br><small>2.16.840.1.101.3.4.2.1</small></td>
+        <td>2</td>
+        <td><span class="pill" style="color:#B45309">classical-cnsa-gap</span></td>
+        <td><code>sshd_config:4</code></td>
+        <td>SHA-256 below CNSA 2.0 minimum (SHA-384)</td>
+      </tr>
+<tr>
+        <td><code>PQG-SYM-004</code></td>
+        <td><strong>AES-256-GCM</strong><br><small>2.16.840.1.101.3.4.1.46</small></td>
+        <td>5</td>
+        <td><span class="pill" style="color:#047857">quantum-safe-cnsa2</span></td>
+        <td><code>crypto.rs:1</code></td>
+        <td>CNSA 2.0 compliant AEAD detected (AES-256-GCM)</td>
+      </tr>
+<tr>
+        <td><code>PQG-HSH-002</code></td>
+        <td><strong>SHA-384</strong><br><small>2.16.840.1.101.3.4.2.2</small></td>
+        <td>5</td>
+        <td><span class="pill" style="color:#047857">quantum-safe-cnsa2</span></td>
+        <td><code>crypto.rs:2</code></td>
+        <td>CNSA 2.0 compliant hash detected (SHA-384)</td>
+      </tr>
+<tr>
+        <td><code>PQG-HSH-002</code></td>
+        <td><strong>SHA-384</strong><br><small>2.16.840.1.101.3.4.2.2</small></td>
+        <td>5</td>
+        <td><span class="pill" style="color:#047857">quantum-safe-cnsa2</span></td>
+        <td><code>crypto.rs:6</code></td>
+        <td>CNSA 2.0 compliant hash detected (SHA-384)</td>
+      </tr></tbody>
+  </table>
+
+  <h2>NSA PP-26-4956 Readiness Checklist Alignment</h2>
+  <ul>
+    <li><strong>CBOM Inventory Generated:</strong> CycloneDX 1.6 (<code>urn:uuid:176ddb64-93d5-4a75-a397-5baec8dfe3c2</code>) &amp; 1.7 (<code>urn:uuid:cbb3df97-3a2b-483e-abb9-a9413a9dcd09</code>) — Completeness 89%.</li>
+    <li><strong>Certificates Parsed (ASN.1 X.509):</strong> 1 certificate(s) inspected for key type, modulus/curve, signature hash, and post-2030 validity.</li>
+    <li><strong>HNDL Assets Exposed Immediately:</strong> 16 asset group(s) violate Mosca’s inequality under current horizon settings.</li>
+    <li><strong>Broken Classical Primitives Requiring Immediate Removal:</strong> 4 finding(s).</li>
+  </ul>
+  <p class="meta" style="margin-top:32px;border-top:1px solid #E2E8F0;padding-top:10px">Generated locally by PQGate v1.0.0 — zero bytes transmitted to external servers.</p>
+</body>
+</html>

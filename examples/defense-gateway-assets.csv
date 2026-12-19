@@ -1,0 +1,31 @@
+RuleID,Algorithm,Family,OID,Primitive,ParameterSet,Curve,NIST_QSL,QuantumStatus,Severity,Context,File,Line,Snippet,CNSA2_Verdict,NIST8547_Verdict
+PQG-BRK-002,SHA-1,SHA-1,1.3.14.3.2.26,hash,,,0,broken-classical,critical,firmware-signing,firmware-sign.sh,5,firmware-sign --alg RSA-2048 --hash sha1 --in bootloader.bin --out bootloader.sig,critical,critical
+PQG-CERT-001,RSA-2048,RSA,1.2.840.113549.1.1.1,certificate,2048,,0,quantum-vulnerable,critical,certificate,gateway-rsa2048.pem,1,CN=gw.sample-defense.example · Sig=sha256WithRSAEncryption · Valid until 2035-03-07,critical,fail
+PQG-BRK-006,TLS 1.0 / 1.1,TLS,,protocol,,,0,broken-classical,critical,tls-config,nginx.conf,5,ssl_protocols TLSv1.1 TLSv1.2;,critical,critical
+PQG-BRK-001,MD5,MD5,1.2.840.113549.2.5,hash,,,0,broken-classical,critical,hashing,server.go,4,"""crypto/md5""",critical,critical
+PQG-BRK-001,MD5,MD5,1.2.840.113549.2.5,hash,,,0,broken-classical,critical,hashing,server.go,27,legacy := md5.Sum(blob),critical,critical
+PQG-FMW-001,Firmware / Root-of-Trust Signing,Firmware-RoT,,signature,,,0,quantum-vulnerable,high,firmware-signing,firmware-sign.sh,4,"echo ""Signing bootloader image for secure boot verification""",critical,fail
+PQG-ASY-002,RSA-2048,RSA,1.2.840.113549.1.1.1,pke,2048,,0,quantum-vulnerable,high,firmware-signing,firmware-sign.sh,5,firmware-sign --alg RSA-2048 --hash sha1 --in bootloader.bin --out bootloader.sig,critical,fail
+PQG-FMW-001,Firmware / Root-of-Trust Signing,Firmware-RoT,,signature,,,0,quantum-vulnerable,high,firmware-signing,firmware-sign.sh,5,firmware-sign --alg RSA-2048 --hash sha1 --in bootloader.bin --out bootloader.sig,critical,fail
+PQG-ASY-011,ECDH,ECDH,1.2.840.10045.2.1,key-agree,,,0,quantum-vulnerable,high,tls-config,nginx.conf,6,ssl_ciphers ECDHE-RSA-AES128-GCM-SHA256:HIGH;,fail,fail
+PQG-ASY-006,ECDSA (P-256),ECDSA,1.2.840.10045.3.1.7,signature,P-256,secp256r1,0,quantum-vulnerable,high,tls-config,nginx.conf,7,ssl_ecdh_curve prime256v1:secp384r1;,fail,fail
+PQG-ASY-007,ECDSA (P-384),ECDSA,1.3.132.0.34,signature,P-384,secp384r1,0,quantum-vulnerable,high,tls-config,nginx.conf,7,ssl_ecdh_curve prime256v1:secp384r1;,fail,fail
+PQG-ASY-005,RSA,RSA,1.2.840.113549.1.1.1,pke,,,0,quantum-vulnerable,high,digital-signature,server.go,5,"""crypto/rsa""",fail,fail
+PQG-ASY-010,X25519,ECDH,1.3.101.110,key-agree,,X25519,0,quantum-vulnerable,high,key-exchange,server.go,17,"tls.X25519,",fail,fail
+PQG-ASY-002,RSA-2048,RSA,1.2.840.113549.1.1.1,pke,2048,,0,quantum-vulnerable,high,digital-signature,server.go,23,"return rsa.GenerateKey(rand.Reader, 2048)",fail,fail
+PQG-ASY-010,X25519,ECDH,1.3.101.110,key-agree,,X25519,0,quantum-vulnerable,high,ssh-config,sshd_config,4,"KexAlgorithms curve25519-sha256,diffie-hellman-group14-sha256",fail,fail
+PQG-ASY-012,Diffie-Hellman (DH),DH,1.2.840.113549.1.3.1,key-agree,,,0,quantum-vulnerable,high,ssh-config,sshd_config,4,"KexAlgorithms curve25519-sha256,diffie-hellman-group14-sha256",fail,fail
+PQG-CFG-002,Classical SSH Kex,SSH,,protocol,,,0,quantum-vulnerable,high,ssh-config,sshd_config,4,"KexAlgorithms curve25519-sha256,diffie-hellman-group14-sha256",fail,fail
+PQG-ASY-009,Ed25519,EdDSA,1.3.101.112,signature,,Ed25519,0,quantum-vulnerable,high,ssh-config,sshd_config,6,"HostKeyAlgorithms ssh-ed25519,ssh-rsa",fail,fail
+PQG-CFG-001,TLS 1.2 (Classical),TLS,,protocol,,,0,quantum-vulnerable,medium,tls-config,nginx.conf,5,ssl_protocols TLSv1.1 TLSv1.2;,fail,conditional
+PQG-SYM-001,AES-128,AES,2.16.840.1.101.3.4.1.6,block-cipher,128,,1,classical-cnsa-gap,medium,tls-config,nginx.conf,6,ssl_ciphers ECDHE-RSA-AES128-GCM-SHA256:HIGH;,fail,pass
+PQG-CFG-001,TLS 1.2 (Classical),TLS,,protocol,,,0,quantum-vulnerable,medium,tls-config,server.go,14,"MinVersion: tls.VersionTLS12,",fail,conditional
+PQG-SYM-001,AES-128,AES,2.16.840.1.101.3.4.1.6,block-cipher,128,,1,classical-cnsa-gap,medium,jwt-auth,sshd_config,5,"Ciphers aes128-ctr,aes256-cbc",fail,pass
+PQG-SYM-002,AES-256-CBC,AES,2.16.840.1.101.3.4.1.42,block-cipher,256,,5,classical-cnsa-gap,medium,jwt-auth,sshd_config,5,"Ciphers aes128-ctr,aes256-cbc",fail,pass
+PQG-HSH-001,SHA-256,SHA-2,2.16.840.1.101.3.4.2.1,hash,256,,2,classical-cnsa-gap,low,tls-config,nginx.conf,6,ssl_ciphers ECDHE-RSA-AES128-GCM-SHA256:HIGH;,fail,pass
+PQG-HSH-001,SHA-256,SHA-2,2.16.840.1.101.3.4.2.1,hash,256,,2,classical-cnsa-gap,low,hashing,server.go,6,"""crypto/sha256""",fail,pass
+PQG-HSH-001,SHA-256,SHA-2,2.16.840.1.101.3.4.2.1,hash,256,,2,classical-cnsa-gap,low,hashing,server.go,28,sum := sha256.Sum256(blob),fail,pass
+PQG-HSH-001,SHA-256,SHA-2,2.16.840.1.101.3.4.2.1,hash,256,,2,classical-cnsa-gap,low,ssh-config,sshd_config,4,"KexAlgorithms curve25519-sha256,diffie-hellman-group14-sha256",fail,pass
+PQG-SYM-004,AES-256-GCM,AES,2.16.840.1.101.3.4.1.46,ae,256,,5,quantum-safe-cnsa2,info,jwt-auth,crypto.rs,1,"use aes_gcm::{Aes256Gcm, KeyInit};",pass,pass
+PQG-HSH-002,SHA-384,SHA-2,2.16.840.1.101.3.4.2.2,hash,384,,5,quantum-safe-cnsa2,info,hashing,crypto.rs,2,"use sha2::{Sha384, Digest};",pass,pass
+PQG-HSH-002,SHA-384,SHA-2,2.16.840.1.101.3.4.2.2,hash,384,,5,quantum-safe-cnsa2,info,hashing,crypto.rs,6,Sha384::digest(input).to_vec(),pass,pass

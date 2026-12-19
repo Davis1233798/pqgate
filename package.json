@@ -1,0 +1,62 @@
+{
+  "name": "pqgate",
+  "version": "1.0.0",
+  "description": "Local-First Post-Quantum Cryptography (PQC) & CNSA 2.0 Readiness Workbench, CBOM Generator & Policy Gate",
+  "type": "module",
+  "license": "Apache-2.0",
+  "homepage": "https://davis1233798.github.io/pqgate/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Davis1233798/pqgate.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Davis1233798/pqgate/issues"
+  },
+  "keywords": [
+    "post-quantum",
+    "pqc",
+    "cnsa-2",
+    "cbom",
+    "cyclonedx",
+    "nist-ir-8547",
+    "eu-cra",
+    "x509",
+    "sarif",
+    "cryptography",
+    "security-scanner"
+  ],
+  "files": [
+    "cli/pqgate.mjs",
+    "action/action.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "pqgate": "./cli/pqgate.mjs"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4179",
+    "build": "tsc --noEmit && vite build && npm run build:cli",
+    "build:cli": "vite build --config vite.cli.config.ts",
+    "preview": "vite preview --host 127.0.0.1 --port 4179 --strictPort",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "scan:self": "node ./cli/pqgate.mjs scan ./tests/fixtures/defense-gateway --format summary"
+  },
+  "dependencies": {
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Typecheck, build web app & bundle CLI
+        run: npm run build
+      - name: Run unit, X.509, license & CLI tests
+        run: npm test
+      - name: Verify CLI policy gate exit codes & generate sample artifacts
+        run: |
+          mkdir -p artifacts
+          node ./cli/pqgate.mjs scan ./tests/fixtures/cnsa2-reference --policy cnsa2 --fail-on critical --format summary
+          node ./cli/pqgate.mjs scan ./tests/fixtures/defense-gateway --format cyclonedx-1.7 --output artifacts/defense-gateway-cbom-1.7.cdx.json
+          node ./cli/pqgate.mjs scan ./tests/fixtures/defense-gateway --format sarif --output artifacts/defense-gateway.sarif
+          node ./cli/pqgate.mjs scan ./tests/fixtures/defense-gateway --format html --output artifacts/defense-gateway-dossier.html
+      - name: Upload CBOM & SARIF sample artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: pqgate-sample-artifacts
+          path: artifacts/
